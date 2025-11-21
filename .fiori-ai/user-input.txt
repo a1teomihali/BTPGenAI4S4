@@ -1,0 +1,5 @@
+Build a Fiori List Object app based on the following mockups of the list view and details view.
+<userImage>
+<userImage1>
+
+

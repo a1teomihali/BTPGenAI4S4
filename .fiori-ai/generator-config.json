@@ -1,0 +1,31 @@
+{
+    "version": "0.2",
+    "floorplan": "FE_LROP",
+    "project": {
+        "name": "customermessagesapp",
+        "targetFolder": "/home/user/projects/BTPGenAI4S4_AlteoMihali",
+        "title": "AI generated App customermessagesapp",
+        "description": "AI generated App customermessagesapp",
+        "ui5Version": "1.136.0",
+        "localUI5Version": "1.82.2",
+        "sapux": true
+    },
+    "service": {
+        "servicePath": "/odata/v4/customer-support-srv/",
+        "capService": {
+            "projectPath": "/home/user/projects/BTPGenAI4S4_AlteoMihali",
+            "serviceName": "customerSupportSrv",
+            "serviceCdsPath": "srv/service"
+        }
+    },
+    "entityConfig": {
+        "mainEntity": {
+            "entityName": "CustomerMessages"
+        }
+    },
+    "projectTemplateType": "LIST_REPORT_OBJECT_PAGE",
+    "telemetryData": {
+        "generationSourceName": "AI Headless",
+        "generationSourceVersion": "1.19.5"
+    }
+}

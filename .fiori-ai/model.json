@@ -1,0 +1,290 @@
+{
+    "namespace": "customerSupport",
+    "entities": [
+        {
+            "name": "CustomerMessages",
+            "label": "Customer Message",
+            "associations": [
+                {
+                    "name": "customerMessageAttachments",
+                    "target": "attachment",
+                    "multiplicity": "many",
+                    "isComposition": true,
+                    "backAssociation": "customerMessages"
+                }
+            ],
+            "labelPlural": "Customer Messages",
+            "elements": [
+                {
+                    "name": "ID",
+                    "type": "UUID",
+                    "key": true,
+                    "label": ""
+                },
+                {
+                    "name": "titleInEnglish",
+                    "type": "String(50)",
+                    "label": "Title in English",
+                    "hasFixedValuesList": false,
+                    "values": [],
+                    "semanticKey": true
+                },
+                {
+                    "name": "customerName",
+                    "type": "String(50)",
+                    "label": "Customer Name",
+                    "key": false,
+                    "hasFixedValuesList": false,
+                    "values": []
+                },
+                {
+                    "name": "productName",
+                    "type": "String(50)",
+                    "label": "Product Name",
+                    "key": false,
+                    "hasFixedValuesList": false,
+                    "values": []
+                },
+                {
+                    "name": "summaryInEnglish",
+                    "type": "String(255)",
+                    "label": "Summary in English",
+                    "key": false,
+                    "hasFixedValuesList": false,
+                    "values": []
+                },
+                {
+                    "name": "messageUrgency",
+                    "type": "String(20)",
+                    "label": "Message Urgency",
+                    "key": false,
+                    "hasFixedValuesList": true,
+                    "values": [
+                        "High",
+                        "Medium",
+                        "Low"
+                    ]
+                },
+                {
+                    "label": "Message Category",
+                    "value": "messageCategory",
+                    "name": "messageCategory",
+                    "type": "String(50)"
+                },
+                {
+                    "label": "Full Message in English",
+                    "value": "fullMessageInEnglish",
+                    "name": "fullMessageInEnglish",
+                    "type": "String(255)"
+                },
+                {
+                    "label": "Suggested Response in English",
+                    "value": "suggestedResponseInEnglish",
+                    "name": "suggestedResponseInEnglish",
+                    "type": "String(255)"
+                },
+                {
+                    "label": "Suggested Response in Customer Language",
+                    "value": "suggestedResponseInCustomerLanguage",
+                    "name": "suggestedResponseInCustomerLanguage",
+                    "type": "String(255)"
+                },
+                {
+                    "label": "Service Order",
+                    "value": "serviceOrder",
+                    "name": "serviceOrder",
+                    "type": "String(50)"
+                }
+            ]
+        },
+        {
+            "name": "attachment",
+            "label": "Attachment",
+            "labelPlural": "Attachments",
+            "elements": [
+                {
+                    "name": "ID",
+                    "type": "UUID",
+                    "key": true,
+                    "label": ""
+                },
+                {
+                    "label": "File Name",
+                    "name": "fileName",
+                    "type": "String(100)",
+                    "hasFixedValuesList": false,
+                    "values": [],
+                    "semanticKey": true
+                },
+                {
+                    "label": "File Type",
+                    "name": "fileType",
+                    "type": "String(50)",
+                    "key": false,
+                    "hasFixedValuesList": false,
+                    "values": []
+                },
+                {
+                    "label": "File Size",
+                    "name": "fileSize",
+                    "type": "Integer",
+                    "key": false,
+                    "hasFixedValuesList": false,
+                    "values": []
+                }
+            ],
+            "associations": [
+                {
+                    "name": "customerMessages",
+                    "target": "CustomerMessages",
+                    "multiplicity": "one",
+                    "isComposition": false
+                }
+            ]
+        }
+    ],
+    "service": {
+        "name": "customerSupportSrv",
+        "path": "srv/service.cds"
+    },
+    "applications": [
+        {
+            "pages": [
+                {
+                    "type": "ListReport",
+                    "entityType": "CustomerMessages",
+                    "listReportContent": {
+                        "loadDataOnAppLaunch": "Enabled",
+                        "tables": [
+                            {
+                                "title": "Customer Messages",
+                                "id": "customerMessagesTable",
+                                "baseEntityType": "CustomerMessages",
+                                "columns": [
+                                    "titleInEnglish",
+                                    "customerName",
+                                    "productName",
+                                    "summaryInEnglish",
+                                    "messageUrgency"
+                                ]
+                            }
+                        ],
+                        "filters": [],
+                        "fields": [
+                            {
+                                "name": "titleInEnglish",
+                                "type": "String(50)",
+                                "label": "Title in English",
+                                "hasFixedValuesList": false,
+                                "values": [],
+                                "semanticKey": true
+                            },
+                            {
+                                "name": "customerName",
+                                "type": "String(50)",
+                                "label": "Customer Name",
+                                "key": false,
+                                "hasFixedValuesList": false,
+                                "values": []
+                            },
+                            {
+                                "name": "productName",
+                                "type": "String(50)",
+                                "label": "Product Name",
+                                "key": false,
+                                "hasFixedValuesList": false,
+                                "values": []
+                            },
+                            {
+                                "name": "summaryInEnglish",
+                                "type": "String(255)",
+                                "label": "Summary in English",
+                                "key": false,
+                                "hasFixedValuesList": false,
+                                "values": []
+                            },
+                            {
+                                "name": "messageUrgency",
+                                "type": "String(20)",
+                                "label": "Message Urgency",
+                                "key": false,
+                                "hasFixedValuesList": true,
+                                "values": [
+                                    "High",
+                                    "Medium",
+                                    "Low"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "ObjectPage",
+                    "entityType": "CustomerMessages",
+                    "objectPageContent": {
+                        "sections": [
+                            {
+                                "title": "General Information",
+                                "id": "formSection1",
+                                "fields": [
+                                    "titleInEnglish",
+                                    "customerName",
+                                    "productName",
+                                    "summaryInEnglish",
+                                    "messageUrgency",
+                                    "messageCategory",
+                                    "fullMessageInEnglish",
+                                    "suggestedResponseInEnglish",
+                                    "suggestedResponseInCustomerLanguage",
+                                    "serviceOrder"
+                                ]
+                            },
+                            {
+                                "title": "Attachments",
+                                "id": "tableSection1",
+                                "isTableSection": true,
+                                "fields": [
+                                    "customerMessageAttachments/fileName",
+                                    "customerMessageAttachments/fileType",
+                                    "customerMessageAttachments/fileSize"
+                                ]
+                            }
+                        ],
+                        "headerSections": [
+                            {
+                                "title": "Customer Message Overview",
+                                "id": "headerSection1",
+                                "fields": [
+                                    "titleInEnglish",
+                                    "customerName",
+                                    "productName"
+                                ]
+                            }
+                        ],
+                        "tabs": [
+                            {
+                                "id": "tab1",
+                                "title": "General Information",
+                                "subsections": [
+                                    "formSection1"
+                                ]
+                            },
+                            {
+                                "id": "tab2",
+                                "title": "Attachments",
+                                "subsections": [
+                                    "tableSection1"
+                                ]
+                            }
+                        ],
+                        "tableSectionAssociations": [
+                            "customerMessageAttachments"
+                        ],
+                        "chartSections": []
+                    }
+                }
+            ],
+            "name": "customerMessagesApp"
+        }
+    ]
+}
